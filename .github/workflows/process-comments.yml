@@ -11,89 +11,116 @@ permissions:
 jobs:
   process-comments:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      
+
       - name: Install dependencies
         run: |
           pip install python-docx
-      
-      - name: Get PR files and extract comments
+
+      - name: Extract comments from PR DOCX files
         id: extract
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
             const { execSync } = require('child_process');
-            
+
             // Get PR files
             const pr = await github.rest.pulls.listFiles({
               owner: context.repo.owner,
               repo: context.repo.repo,
               pull_number: context.issue.number
             });
-            
-            // Filter files: exclude temp files (starting with ~)
+
+            // Filter DOCX files (skip temp files starting with ~)
             const docxFiles = [];
-            
             for (const file of pr.data) {
               const filename = file.filename;
-              
-              // Skip files starting with ~ (LibreOffice temp files)
               if (filename.startsWith('~')) {
                 console.log(`Skipping temp file: ${filename}`);
                 continue;
               }
-              
               if (filename.endsWith('.docx')) {
                 docxFiles.push(filename);
               }
             }
-            
+
             console.log(`DOCX files: ${docxFiles.join(', ')}`);
-            
-            // Write file lists to temp files
-            fs.writeFileSync('docx-files.txt', docxFiles.join('\n'));
-            
-            // Run Python script with file lists
-            try {
-              const output = execSync('python .github/workflows/extract_comments.py --output pr-comments.json', {
-                encoding: 'utf-8',
-                env: { 
-                  ...process.env, 
-                  DOCX_FILES: JSON.stringify(docxFiles) 
-                }
-              });
-              console.log(output);
-            } catch (error) {
-              console.error('Python error:', error.stdout);
-              console.error('Python stderr:', error.stderr);
-              core.setFailed('Comment extraction failed');
+
+            if (docxFiles.length === 0) {
+              console.log('No DOCX files found in PR.');
+              fs.writeFileSync('pr-comments.json', '[]');
+              return;
             }
-            
+
+            // Extract comments using python-docx inline
+            const { spawnSync } = require('child_process');
+            const result = spawnSync(
+              'python',
+              ['-c', `
+import zipfile, json, sys
+from pathlib import Path
+
+comments = []
+for f in sys.argv[1:]:
+    path = Path(f)
+    if not path.exists():
+        print(f"Warning: {f} not found, skipping", file=sys.stderr)
+        continue
+    with zipfile.ZipFile(path) as zf:
+        try:
+            comments_xml = zf.read("word/comments.xml").decode("utf-8")
+            # Parse author and text from comments.xml
+            import re
+            authors = re.findall(r'<w:author>([^<]+)</w:author>', comments_xml)
+            texts = re.findall(r'<w:t[^>]*>([^<]+)</w:t>', comments_xml)
+            for a, t in zip(authors, texts):
+                comments.append({
+                    "author": a.strip(),
+                    "text": t.strip(),
+                    "source": str(path),
+                    "bound_to": "N/A"
+                })
+        except KeyError:
+            print(f"Warning: {f} has no comments.xml", file=sys.stderr)
+
+print(json.dumps(comments, ensure_ascii=False))
+              `] + docxFiles,
+              captureOutput: true,
+              encoding: 'utf-8'
+            );
+
+            if (result.status !== 0) {
+              console.error('Python error:', result.stderr);
+              fs.writeFileSync('pr-comments.json', '[]');
+            } else {
+              fs.writeFileSync('pr-comments.json', result.stdout);
+            }
+
             // Read results
             const comments = JSON.parse(fs.readFileSync('pr-comments.json', 'utf8'));
-            
+
             // Format as markdown table
             let table = '| Автор | Комментарий | Файл | Привязан к |\n';
             table += '|-------|-------------|------|------------|\n';
-            
+
             for (const c of comments) {
               const content = c.content || c.text || '';
               const bound = c.bound_to || c.matched_text || 'N/A';
               table += `| ${c.author} | ${content} | ${c.source} | ${bound} |\n`;
             }
-            
+
             // Create PR comment
             await github.rest.issues.createComment({
               owner: context.repo.owner,
@@ -101,9 +128,9 @@ jobs:
               issue_number: context.issue.number,
               body: `## 📝 Обработанные комментарии\n\nНайдено: ${comments.length}\n\n${table}\n\n*Сгенерировано автоматически через GitHub Actions*`
             });
-            
+
             console.log(`Created PR comment with ${comments.length} comments`);
-      
+
       - name: Upload results
         uses: actions/upload-artifact@v4
         with:

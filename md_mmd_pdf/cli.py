@@ -8,7 +8,7 @@ try:
     from md_mmd_pdf.commands import docx, extract
     from md_mmd_pdf.config import load_config
 except ImportError:
-    click.echo("Error: md_mmd_pdf package not installed. Run: pip install -e .")
+    click.echo("Error: doc-review-hub package not installed. Run: pip install -e .")
     sys.exit(1)
 
 

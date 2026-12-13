@@ -26,8 +26,8 @@ dev = [
 ]
 
 [project.scripts]
-md2docx = "md_mmd_pdf.cli:main_docx"
-extract-comments = "md_mmd_pdf.cli:main_extract"
+md2docx = "md_mmd_pdf.cli:main"
+extract-comments = "md_mmd_pdf.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["md_mmd_pdf*"]
