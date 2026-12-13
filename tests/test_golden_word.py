@@ -52,8 +52,9 @@ class TestGoldenWordComments:
         )
 
         comments = _read_comments_xml(fixture)
-        # Skip if placeholder (no real comments)
-        pytest.skip("Golden fixture is placeholder — replace with real Word 365 file")
+        assert len(comments) >= 1, (
+            "Golden fixture has no comments in comments.xml"
+        )
 
         # Verify comment structure
         for c in comments:
