@@ -27,6 +27,12 @@ from pathlib import Path
 
 import yaml
 
+from doc_review_hub.core import (
+    compute_anchor_hash,
+    load_threads_yaml,
+    save_threads_yaml,
+)
+
 
 def compute_anchor_hash(anchor: str) -> str:
     """Вычисляет хеш anchor-текста."""

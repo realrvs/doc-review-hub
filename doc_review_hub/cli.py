@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 try:
-    from doc_review_hub.commands import docx, extract
+    from doc_review_hub.commands import docx, extract, threads
     from doc_review_hub.config import load_config
 except ImportError:
     click.echo("Error: doc-review-hub package not installed. Run: pip install -e .")
@@ -16,7 +16,7 @@ except ImportError:
 @click.option("-c", "--config", default=None, help="Path to config.yaml")
 @click.pass_context
 def main(ctx, config):
-    """Convert Markdown to DOCX with automatic comment extraction."""
+    """doc-review-hub: Document review with visible comments and CI integration."""
     ctx.ensure_object(dict)
     ctx.obj["config"] = load_config(config)
 
@@ -47,6 +47,9 @@ def extract(ctx, files, output):
 # Aliases
 main.add_command(docx_cmd, "docx")
 main.add_command(extract, "extract")
+
+# Register threads group
+threads.register(main)
 
 
 if __name__ == "__main__":

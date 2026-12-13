@@ -13,21 +13,22 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "python-docx>=1.0.0",
-    "click>=8.0.0",
-    "pyyaml>=6.0",
+    "python-docx~=1.0.0",
+    "click~=8.0.0",
+    "pyyaml~=6.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0.0",
-    "pytest-cov>=4.0.0",
-    "ruff>=0.4.0",
+    "pytest~=8.0.0",
+    "pytest-cov~=4.0.0",
+    "ruff~=0.4.0",
 ]
 
 [project.scripts]
-md2docx = "md_mmd_pdf.cli:main"
-extract-comments = "md_mmd_pdf.cli:main"
+md2docx = "doc_review_hub.cli:main"
+extract-comments = "doc_review_hub.cli:main"
+md-review = "doc_review_hub.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["doc_review_hub*"]

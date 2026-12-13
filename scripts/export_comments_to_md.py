@@ -33,6 +33,14 @@ from pathlib import Path
 
 import yaml
 
+from doc_review_hub.core import (
+    compute_anchor_hash,
+    load_threads_yaml,
+    save_threads_yaml,
+    find_thread_by_anchor,
+    find_entry_by_source_id,
+)
+
 
 COMMENT_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 COMMENT_ATTR = '{' + COMMENT_NS + '}'

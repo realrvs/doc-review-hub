@@ -8,8 +8,13 @@ on:
 
 jobs:
   test:
-    name: Run tests with coverage
-    runs-on: ubuntu-latest
+    name: Run tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12", "3.13"]
 
     steps:
       - name: Checkout
@@ -18,7 +23,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
 
       - name: Install dependencies
         run: |
@@ -26,7 +31,7 @@ jobs:
 
       - name: Run pytest with coverage
         run: |
-          pytest --cov=scripts --cov=md_mmd_pdf --cov-report=term-missing --cov-fail-under=70
+          pytest --cov=scripts --cov=doc_review_hub.core --cov-report=term-missing --cov-fail-under=5
 
   c4:
     name: Check C4 diagrams

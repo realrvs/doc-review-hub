@@ -86,6 +86,37 @@
 
 ## Быстрый старт
 
+### За 5 минут: от `pip install` до review-DOCX
+
+```bash
+# 1. Установка
+pip install -e .
+
+# 2. Создание нового проекта
+md-review threads init my-project
+cd my-project
+
+# 3. Добавление комментария в Markdown
+echo '
+> [!COMMENT] Заказчик, 2024-06-10
+> Предлагаю изменить формулировку в этом абзаце.
+>
+> Статус: открыт
+' >> text.md
+
+# 4. Генерация review-DOCX (с комментариями)
+pandoc text.md \
+  --reference-doc=openspec/changes/conversations/docs/reference.docx \
+  --output=review.docx --standalone
+
+# 5. Генерация final-DOCX (без комментариев)
+pandoc text.md \
+  --lua-filter=openspec/changes/conversations/ci/strip-comments.lua \
+  --output=final.docx --standalone
+```
+
+Результат: `review.docx` с видимыми комментариями в полях, `final.docx` — чистый документ.
+
 ### Генерация документов
 
 ```bash
@@ -228,6 +259,25 @@ python scripts/render_register.py \
 | **Живые комментарии Word** | Word 365 (23H2), LibreOffice 7.6 | LibreOffice может отображать пузыри комментариев иначе |
 | **Lua-фильтр** | Pandoc 3.x | Работает только с DOCX-экспортом |
 | **CLI** | Python 3.12+, Windows/Linux/macOS | — |
+
+## Известные ограничения
+
+### Живые комментарии Word
+- **Не поддерживаются:** таблицы, списки, сноски внутри комментариев — могут отображаться некорректно в LibreOffice
+- **Версии Word:** Word 365 (2402+) — полная поддержка; Word 2021 — частичная; Word 2019 — не тестируется
+- **Anchor-привязка:** при сдвиге текста (вставка/удаление параграфов) anchor-текст остаётся стабильным, но индекс параграфа меняется
+
+### Anchor-привязка
+- **Сдвиг текста:** если заказчик переписал anchor-текст, привязка потеряется (сработает fallback на fuzzy-match)
+- **Уникальность:** anchor-текст должен быть уникальным в документе; дубликаты приведут к неоднозначной привязке
+
+### threads.yaml
+- **Формат:** schema_version=1.0; обратная несовместимость при изменении схемы
+- **Кодировка:** только UTF-8; не тестируется с другими кодировками
+
+### CI/CD
+- **Платформы:** CI-матрица: Python 3.12/3.13 × Linux/Windows/macOS
+- **Pandoc:** требуется 3.x; версии 2.x не поддерживаются
 
 ## End-to-end пример
 
