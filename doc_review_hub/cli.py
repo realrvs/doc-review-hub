@@ -5,8 +5,8 @@ import sys
 from pathlib import Path
 
 try:
-    from md_mmd_pdf.commands import docx, extract
-    from md_mmd_pdf.config import load_config
+    from doc_review_hub.commands import docx, extract
+    from doc_review_hub.config import load_config
 except ImportError:
     click.echo("Error: doc-review-hub package not installed. Run: pip install -e .")
     sys.exit(1)

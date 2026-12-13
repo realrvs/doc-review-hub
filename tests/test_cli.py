@@ -13,25 +13,26 @@ class TestCLI:
         runner = CliRunner()
         result = runner.invoke(main, ["--help"])
         assert result.exit_code == 0
-        assert "pdf" in result.output
         assert "docx" in result.output
         assert "extract" in result.output
-
-    def test_pdf_help(self):
-        """Test pdf subcommand help."""
-        runner = CliRunner()
-        result = runner.invoke(main, ["pdf", "--help"])
-        assert result.exit_code == 0
-        assert "--input" in result.output
 
     def test_docx_help(self):
         """Test docx subcommand help."""
         runner = CliRunner()
         result = runner.invoke(main, ["docx", "--help"])
         assert result.exit_code == 0
+        assert "--input" in result.output
 
     def test_extract_help(self):
         """Test extract subcommand help."""
         runner = CliRunner()
         result = runner.invoke(main, ["extract", "--help"])
         assert result.exit_code == 0
+        assert "--output" in result.output
+
+    def test_extract_no_files(self):
+        """Test extract with no files provided."""
+        runner = CliRunner()
+        result = runner.invoke(main, ["extract"])
+        # extract requires at least one file argument
+        assert result.exit_code != 0

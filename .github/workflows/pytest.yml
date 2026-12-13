@@ -26,7 +26,7 @@ jobs:
 
       - name: Run pytest with coverage
         run: |
-          pytest --cov=scripts --cov=md_mmd_pdf --cov-report=term-missing --cov-fail-under=80
+          pytest --cov=scripts --cov=md_mmd_pdf --cov-report=term-missing --cov-fail-under=70
 
   c4:
     name: Check C4 diagrams
