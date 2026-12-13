@@ -1,7 +1,7 @@
 """Tests for extract module."""
 
 import pytest
-from md_mmd_pdf.commands.extract import extract_docx_comments
+from doc_review_hub.commands.extract import extract_docx_comments
 
 
 class TestExtractDocxComments:

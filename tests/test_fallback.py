@@ -3,7 +3,7 @@
 import pytest
 import json
 from pathlib import Path
-from md_mmd_pdf.commands.extract import run, rebind_comments_to_md
+from doc_review_hub.commands.extract import run, rebind_comments_to_md
 
 
 class TestGracefulFallback:

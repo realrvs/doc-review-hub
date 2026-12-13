@@ -2,7 +2,7 @@
 
 import pytest
 from pathlib import Path
-from md_mmd_pdf.config import load_config, get_config_dir, DEFAULT_CONFIG
+from doc_review_hub.config import load_config, get_config_dir, DEFAULT_CONFIG
 
 
 class TestLoadConfig:

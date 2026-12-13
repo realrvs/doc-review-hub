@@ -30,7 +30,7 @@ md2docx = "md_mmd_pdf.cli:main"
 extract-comments = "md_mmd_pdf.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["md_mmd_pdf*"]
+include = ["doc_review_hub*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

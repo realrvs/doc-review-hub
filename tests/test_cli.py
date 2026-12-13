@@ -2,7 +2,7 @@
 
 import pytest
 from click.testing import CliRunner
-from md_mmd_pdf.cli import main
+from doc_review_hub.cli import main
 
 
 class TestCLI:
