@@ -4,7 +4,7 @@
 title Система контекста - doc-review-hub
 
 Person(user, "Автор / Рецензент", "Редактирует markdown, изучает комментарии, генерирует документы")
-System(system, "doc-review-hub\nКонвейер комментариев и документов", "Инструмент и CI-пайплайн для конвертации Markdown в DOCX с комментариями")
+System(system, "doc-review-hub | Конвейер комментариев и документов", "Инструмент и CI-пайплайн для конвертации Markdown в DOCX с комментариями")
 
 System_Ext(pandoc, "Pandoc 3.x", "Основной движок конвертации Markdown -> DOCX")
 System_Ext(github, "GitHub API", "Публикация комментариев в Pull Request")

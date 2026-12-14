@@ -6,17 +6,17 @@ title Контейнеры - doc-review-hub
 Person(user, "Автор / Рецензент", "")
 
 System_Boundary(cli, "CLI") {
-  Component(md2docx, "md2docx\nPython/click", "Генерация DOCX из Markdown")
-  Component(extract, "extract-comments\nPython/click", "Извлечение комментариев из DOCX")
+  Container(md2docx, "md2docx (Python/click)", "Python", "Генерация DOCX из Markdown")
+  Container(extract, "extract-comments (Python/click)", "Python", "Извлечение комментариев из DOCX")
 }
 
 System_Ext(pandoc, "Pandoc 3.x", "Конвертация Markdown -> DOCX")
 
-Container_Ext(markdown, "Markdown\nSource", "Исходные файлы text.md", "Текст документов")
-Container_Ext(docx, "DOCX\nDocuments", "Выводимые файлы review.docx, final.docx", "Финальные документы")
-Container_Ext(yaml, "YAML\n(threads.yaml)", "Структурированные обсуждения", "Потоковые комментарии")
-Container_Ext(json, "JSON\n(comments)", "Извлечённые комментарии", "unified.json")
-Container_Ext(lua, "Lua\nFilter", "Фильтр Pandoc strip-comments.lua", "Удаление [!COMMENT]")
+Container_Ext(markdown, "Markdown (Source)", "Исходные файлы text.md", "Текст документов")
+Container_Ext(docx, "DOCX (Documents)", "Выводимые файлы review.docx, final.docx", "Финальные документы")
+Container_Ext(yaml, "YAML (threads.yaml)", "Структурированные обсуждения", "Потоковые комментарии")
+Container_Ext(json, "JSON (comments)", "Извлечённые комментарии", "unified.json")
+Container_Ext(lua, "Lua (Filter)", "Фильтр Pandoc strip-comments.lua", "Удаление [!COMMENT]")
 
 Rel(user, md2docx, "вызывает")
 Rel(user, extract, "вызывает")
@@ -25,7 +25,7 @@ Rel(md2docx, docx, "создаёт")
 Rel(extract, docx, "извлекает комментарии")
 Rel(extract, json, "генерирует")
 Rel(md2docx, pandoc, "вызывает")
-Rel(pandoc, docx, "review.docx\n(with comments)")
-Rel(pandoc, docx, "final.docx\n(comments stripped)")
+Rel(pandoc, docx, "review.docx (with comments)")
+Rel(pandoc, docx, "final.docx (comments stripped)")
 
 @enduml
