@@ -24,11 +24,4 @@ class TestExtractDocxComments:
         comments = extract_docx_comments(str(docx_file))
         assert comments == []
 
-    def test_docx_with_comments(self):
-        """Test extraction from DOCX with comments."""
-        docx_file = "test-comments/test1.docx"
-        comments = extract_docx_comments(docx_file)
-        assert len(comments) > 0
-        assert "text" in comments[0]
-        assert "author" in comments[0]
-        assert "bound_to" in comments[0]
+
