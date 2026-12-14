@@ -45,7 +45,7 @@ class TestCommentMarkup:
         # Запускаем Lua-фильтр
         result = subprocess.run(
             ['pandoc', str(md_file), '--lua-filter', str(LUA_FILTER), '-t', 'json'],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
 
         assert result.returncode == 0, f"Pandoc error: {result.stderr}"
@@ -69,7 +69,7 @@ class TestCommentMarkup:
 
         result = subprocess.run(
             ['pandoc', str(md_file), '--lua-filter', str(LUA_FILTER), '-t', 'json'],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
 
         assert result.returncode == 0, f"Pandoc error: {result.stderr}"
@@ -112,7 +112,7 @@ class TestReviewBuild:
         output = tmp_path / "review.docx"
         result = subprocess.run(
             ['pandoc', str(md_file), '-o', str(output), '--standalone'],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
 
         assert result.returncode == 0, f"Pandoc error: {result.stderr}"

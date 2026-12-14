@@ -69,7 +69,7 @@ class TestImportComments:
         # Запускаем импорт
         result = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT), '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
 
         assert result.returncode == 0, f"Import error: {result.stderr}"
@@ -102,7 +102,7 @@ class TestImportComments:
         # Первый импорт
         result1 = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT), '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
         assert result1.returncode == 0
 
@@ -112,7 +112,7 @@ class TestImportComments:
         # Второй импорт (должен пропустить дубликаты)
         result2 = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT), '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
         assert result2.returncode == 0
 
@@ -138,7 +138,7 @@ class TestImportComments:
                 '--docx', str(docx), '--md', str(md),
                 '--dry-run',
             ],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
 
         assert result.returncode == 0
@@ -156,7 +156,7 @@ class TestImportComments:
             ['python', str(IMPORT_SCRIPT),
              '--docx', str(tmp_path / "nonexistent.docx"),
              '--md', str(md)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
 
         assert result.returncode != 0
@@ -175,7 +175,7 @@ class TestImportComments:
         result = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT),
              '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
 
         assert result.returncode != 0

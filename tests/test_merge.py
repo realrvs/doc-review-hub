@@ -108,7 +108,7 @@ class TestMergeById:
         # Запускаем мёрж
         result = __import__('subprocess').run(
             ['python', str(MERGE_SCRIPT), '--docx', str(docx), '--yaml', str(yaml_file)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
         assert result.returncode == 0
         
@@ -151,7 +151,7 @@ class TestMergeNewComment:
         
         result = __import__('subprocess').run(
             ['python', str(MERGE_SCRIPT), '--docx', str(docx), '--yaml', str(yaml_file)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
         assert result.returncode == 0
         
@@ -191,7 +191,7 @@ class TestOrphanedThread:
         
         result = __import__('subprocess').run(
             ['python', str(MERGE_SCRIPT), '--docx', str(docx), '--yaml', str(yaml_file)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
         assert result.returncode == 0
         
@@ -232,13 +232,13 @@ class TestIdempotentMerge:
         # Первый мёрж
         __import__('subprocess').run(
             ['python', str(MERGE_SCRIPT), '--docx', str(docx), '--yaml', str(yaml_file)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
         
         # Второй мёрж
         result = __import__('subprocess').run(
             ['python', str(MERGE_SCRIPT), '--docx', str(docx), '--yaml', str(yaml_file)],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8'
         )
         assert result.returncode == 0
         
