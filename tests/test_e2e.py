@@ -10,6 +10,7 @@ End-to-end тест полного пайплайна comment-register.
 6. Проверяем все артефакты
 """
 
+import os
 import subprocess
 import tempfile
 import zipfile
@@ -109,7 +110,9 @@ def create_docx_with_comments(
 def run_script(script: Path, *args: str) -> subprocess.CompletedProcess:
     """Запускает Python-скрипт и возвращает результат."""
     cmd = ['python', str(script)] + list(args)
-    return subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8')
+    env = os.environ.copy()
+    env['PYTHONUTF8'] = '1'
+    return subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', env=env)
 
 
 # === E2E Test ===

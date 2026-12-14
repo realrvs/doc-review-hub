@@ -11,6 +11,7 @@
 """
 
 import hashlib
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -67,9 +68,11 @@ class TestCommentMarkup:
         md_file = tmp_path / "test.md"
         md_file.write_text(md_content, encoding='utf-8')
 
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         result = subprocess.run(
             ['pandoc', str(md_file), '--lua-filter', str(LUA_FILTER), '-t', 'json'],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         assert result.returncode == 0, f"Pandoc error: {result.stderr}"
@@ -109,10 +112,12 @@ class TestReviewBuild:
         md_file = tmp_path / "test.md"
         md_file.write_text(md_content, encoding='utf-8')
 
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         output = tmp_path / "review.docx"
         result = subprocess.run(
             ['pandoc', str(md_file), '-o', str(output), '--standalone'],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         assert result.returncode == 0, f"Pandoc error: {result.stderr}"
@@ -147,6 +152,8 @@ class TestFinalBuild:
         md_file = tmp_path / "test.md"
         md_file.write_text(md_content, encoding='utf-8')
 
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         output = tmp_path / "final.docx"
         result = subprocess.run(
             [
@@ -154,7 +161,7 @@ class TestFinalBuild:
                 '--lua-filter', str(LUA_FILTER),
                 '-o', str(output), '--standalone',
             ],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         assert result.returncode == 0, f"Pandoc error: {result.stderr}"
@@ -185,10 +192,12 @@ class TestFinalBuild:
         md_file.write_text(md_content, encoding='utf-8')
 
         # Review-сборка
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         review = tmp_path / "review.docx"
         subprocess.run(
             ['pandoc', str(md_file), '-o', str(review), '--standalone'],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         # Final-сборка
@@ -199,7 +208,7 @@ class TestFinalBuild:
                 '--lua-filter', str(LUA_FILTER),
                 '-o', str(final), '--standalone',
             ],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         from docx import Document
@@ -239,6 +248,8 @@ class TestBuildIdempotency:
         md_file = tmp_path / "test.md"
         md_file.write_text(md_content, encoding='utf-8')
 
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         # Первая сборка
         out1 = tmp_path / "final1.docx"
         subprocess.run(
@@ -247,7 +258,18 @@ class TestBuildIdempotency:
                 '--lua-filter', str(LUA_FILTER),
                 '-o', str(out1), '--standalone',
             ],
-            capture_output=True, text=True
+            capture_output=True, text=True, encoding='utf-8', env=env
+        )
+
+        # Вторая сборка
+        out2 = tmp_path / "final2.docx"
+        subprocess.run(
+            [
+                'pandoc', str(md_file),
+                '--lua-filter', str(LUA_FILTER),
+                '-o', str(out2), '--standalone',
+            ],
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         # Вторая сборка

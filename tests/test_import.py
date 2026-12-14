@@ -6,6 +6,7 @@
 - TC-007: Идемпотентность импорта
 """
 
+import os
 import tempfile
 import zipfile
 from pathlib import Path
@@ -67,9 +68,11 @@ class TestImportComments:
                       encoding='utf-8')
 
         # Запускаем импорт
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         result = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT), '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         assert result.returncode == 0, f"Import error: {result.stderr}"
@@ -100,9 +103,11 @@ class TestImportComments:
         md.write_text("# Title\n\nText.\n", encoding='utf-8')
 
         # Первый импорт
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         result1 = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT), '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
         assert result1.returncode == 0
 
@@ -112,7 +117,7 @@ class TestImportComments:
         # Второй импорт (должен пропустить дубликаты)
         result2 = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT), '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
         assert result2.returncode == 0
 
@@ -132,13 +137,15 @@ class TestImportComments:
         original_content = "# Title\n\nText.\n"
         md.write_text(original_content, encoding='utf-8')
 
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         result = __import__('subprocess').run(
             [
                 'python', str(IMPORT_SCRIPT),
                 '--docx', str(docx), '--md', str(md),
                 '--dry-run',
             ],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         assert result.returncode == 0
@@ -152,11 +159,13 @@ class TestImportComments:
         md = tmp_path / "test.md"
         md.write_text("# Title\n\nText.\n", encoding='utf-8')
 
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         result = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT),
              '--docx', str(tmp_path / "nonexistent.docx"),
              '--md', str(md)],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         assert result.returncode != 0
@@ -172,10 +181,12 @@ class TestImportComments:
         md = tmp_path / "test.md"
         md.write_text("# Title\n\nText.\n", encoding='utf-8')
 
+        env = os.environ.copy()
+        env['PYTHONUTF8'] = '1'
         result = __import__('subprocess').run(
             ['python', str(IMPORT_SCRIPT),
              '--docx', str(docx), '--md', str(md)],
-            capture_output=True, text=True, encoding='utf-8'
+            capture_output=True, text=True, encoding='utf-8', env=env
         )
 
         assert result.returncode != 0
