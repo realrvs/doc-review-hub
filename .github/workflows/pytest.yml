@@ -47,3 +47,17 @@ jobs:
       - name: Check C4 syntax
         run: |
           java -jar plantuml.jar -check docs/architecture/c4/*.puml
+
+      - name: Render C4 diagrams to PNG
+        run: |
+          java -jar plantuml.jar -tpng -o images/ docs/architecture/c4/*.puml
+
+      - name: Commit rendered diagrams
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add images/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: render C4 diagrams to PNG [ci skip]"
+            git push
+          fi
