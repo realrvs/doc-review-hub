@@ -28,5 +28,4 @@ Rel(md2docx, pandoc, "вызывает")
 Rel(pandoc, docx, "review.docx\n(with comments)")
 Rel(pandoc, docx, "final.docx\n(comments stripped)")
 
-UpdateLayoutConfig($c4ShapeInRow=3)
 @enduml

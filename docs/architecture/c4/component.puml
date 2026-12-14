@@ -30,5 +30,4 @@ Rel(yaml, render, "генерирует journal")
 Rel(render, register, "создаёт Markdown")
 Rel(import_, docx, "reverse import [!COMMENT] blocks")
 
-UpdateLayoutConfig($c4ShapeInRow=3)
 @enduml
