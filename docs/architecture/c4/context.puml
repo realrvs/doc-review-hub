@@ -17,5 +17,5 @@ Rel(system, github, "публикует")
 Rel(system, word, "создаёт")
 Rel(system, filesys, "читает/записывает")
 
-UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+UpdateLayoutConfig($c4ShapeInRow=3)
 @enduml
