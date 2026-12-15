@@ -55,18 +55,17 @@ jobs:
 
       - name: Render C4 diagrams to PNG
         run: |
-          java -jar plantuml.jar -tpng -o images/ docs/architecture/c4/*.puml
+          java -jar plantuml.jar -tpng -o /tmp/c4-pngs/ docs/architecture/c4/*.puml
 
       - name: Push PNGs to docs branch
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git checkout docs
-          cp ../images/*.png ./
-          if ! git diff --cached --quiet 2>/dev/null && ! git diff --quiet --cached 2>/dev/null; then
-            git add *.png
-            git commit -m "ci: render C4 diagrams to PNG" --allow-empty
-          fi
+          mkdir -p images
+          cp /tmp/c4-pngs/*.png images/
+          git add images/*.png
+          git commit -m "ci: render C4 diagrams to PNG" --allow-empty
           git push origin docs
 
   check-architecture:
