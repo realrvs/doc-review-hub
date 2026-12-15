@@ -29,7 +29,7 @@ jobs:
 
       - name: Run pytest with coverage
         run: |
-          pytest tests/ --cov=md_mmd_pdf --cov-report=term-missing -v
+          pytest tests/ --cov=doc_review_hub --cov-report=term-missing -v
 
   build_review:
     name: Build review DOCX
