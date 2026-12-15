@@ -1,5 +1,6 @@
 # doc-review-hub
 
+[![pytest](https://github.com/realrvs/doc-review-hub/actions/workflows/pytest.yml/badge.svg)](https://github.com/realrvs/doc-review-hub/actions/workflows/pytest.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Pandoc](https://img.shields.io/badge/Pandoc-3.x-blue.svg)](https://pandoc.org/)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/)
