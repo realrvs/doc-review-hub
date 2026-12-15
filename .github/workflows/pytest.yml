@@ -64,7 +64,7 @@ jobs:
           git checkout docs
           mkdir -p images
           cp /tmp/c4-pngs/*.png images/
-          git add images/*.png
+          git add -f images/*.png
           git commit -m "ci: render C4 diagrams to PNG" --allow-empty
           git push origin docs
 
