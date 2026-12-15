@@ -57,15 +57,17 @@ jobs:
         run: |
           java -jar plantuml.jar -tpng -o images/ docs/architecture/c4/*.puml
 
-      - name: Commit rendered diagrams
+      - name: Push PNGs to docs branch
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add images/*.png
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: render C4 diagrams to PNG [ci skip]"
-            git push
+          git checkout docs
+          cp ../images/*.png ./
+          if ! git diff --cached --quiet 2>/dev/null && ! git diff --quiet --cached 2>/dev/null; then
+            git add *.png
+            git commit -m "ci: render C4 diagrams to PNG" --allow-empty
           fi
+          git push origin docs
 
   check-architecture:
     name: Check architecture consistency

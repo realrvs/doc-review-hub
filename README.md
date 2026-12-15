@@ -29,13 +29,13 @@
 ## Архитектура
 
 Диаграммы модели C4 (3 уровня) — [docs/architecture/c4/](docs/architecture/c4/).
-Рендеринг в PNG выполняется в CI (`pytest.yml → c4`):
+Рендеринг в PNG выполняется в CI (`pytest.yml → c4`), артефакты публикуются на ветке `docs`:
 
 | Уровень | Диаграмма | Описание |
 |---|---|---|
-| Контекст (Level 1) | ![Контекст](images/context.png) | Система, внешние зависимости |
-| Контейнеры (Level 2) | ![Контейнеры](images/container.png) | CLI, Pandoc, форматы данных |
-| Компоненты (Level 3) | ![Компоненты](images/component.png) | Пайплайн docs-pipeline |
+| Контекст (Level 1) | ![Контекст](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/context.png) | Система, внешние зависимости |
+| Контейнеры (Level 2) | ![Контейнеры](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/container.png) | CLI, Pandoc, форматы данных |
+| Компоненты (Level 3) | ![Компоненты](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/component.png) | Пайплайн docs-pipeline |
 
 ## Структура проекта
 
