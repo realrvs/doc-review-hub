@@ -33,9 +33,9 @@
 
 | Уровень | Диаграмма | Описание |
 |---|---|---|
-| Контекст (Level 1) | ![Контекст](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/context.png) | Система, внешние зависимости |
-| Контейнеры (Level 2) | ![Контейнеры](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/container.png) | CLI, Pandoc, форматы данных |
-| Компоненты (Level 3) | ![Компоненты](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/component.png) | Пайплайн docs-pipeline |
+| Контекст (Level 1) | ![Контекст](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/C4Context.png) | Система, внешние зависимости |
+| Контейнеры (Level 2) | ![Контейнеры](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/C4Container.png) | CLI, Pandoc, форматы данных |
+| Компоненты (Level 3) | ![Компоненты](https://raw.githubusercontent.com/realrvs/doc-review-hub/docs/images/C4Component.png) | Пайплайн docs-pipeline |
 
 ## Структура проекта
 
