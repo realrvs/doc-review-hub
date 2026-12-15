@@ -46,6 +46,9 @@ htmlcov/
 *.json
 comments_register.md
 
+# Rendered diagrams (CI-generated)
+images/*.png
+
 # LibreOffice temp files
 ~$*.doc*
 ~$*.xls*
