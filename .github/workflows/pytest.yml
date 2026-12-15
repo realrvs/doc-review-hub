@@ -61,12 +61,12 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git checkout docs
+          git checkout -b docs origin/docs
           mkdir -p images
           cp /tmp/c4-pngs/*.png images/
           git add -f images/*.png
           git commit -m "ci: render C4 diagrams to PNG" --allow-empty
-          git push origin docs
+          git push origin docs:docs
 
   check-architecture:
     name: Check architecture consistency
