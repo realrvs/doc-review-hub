@@ -106,7 +106,7 @@
 - **WHEN** пользователь запускает `./generate.sh`
 - **THEN** генерируется PDF без ошибок
 
-### Requirement: GitHub Actions Auto-Processing (FR-009)
+### Requirement: GitHub Actions Auto-Processing (FR-009) <!-- WONTFIX -->
 Система SHALL автоматически извлекать комментарии из PDF/DOCX файлов при создании PR.
 
 #### Scenario: PR с PDF/DOCX файлами
@@ -137,7 +137,7 @@
 - **WHEN** запускается `md-mmd-pdf extract file.pdf`
 - **THEN** выполнение занимает ≤ 3 секунды
 
-### Requirement: Cross-Platform Compatibility (NFR-002)
+### Requirement: Cross-Platform Compatibility (NFR-002) <!-- WONTFIX -->
 Система SHALL работать на Windows, Linux и macOS без изменений кода.
 
 #### Scenario: Запуск на Linux

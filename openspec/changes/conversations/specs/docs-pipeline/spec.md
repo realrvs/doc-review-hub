@@ -58,7 +58,7 @@ CI SHALL собирать final-DOCX, из которого удалены вс�
 - **WHEN** `build:review` запущен дважды
 - **THEN** diff DOCX (без учёта `core.xml` timestamps) пуст
 
-### Requirement: Время сборки (ID: NFR-002)
+### Requirement: Время сборки (ID: NFR-002) <!-- WONTFIX -->
 Сборка одного DOCX SHALL занимать ≤ 2 минут на CI-раннере.
 
 #### Scenario: Замер времени

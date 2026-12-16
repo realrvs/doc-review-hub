@@ -129,7 +129,7 @@
 - **WHEN** запускается `build:final`
 - **THEN** генерация `final.docx` занимает ≤ 2 мин
 
-### Requirement: Cross-Platform CI (NFR-002)
+### Requirement: Cross-Platform CI (NFR-002) <!-- WONTFIX -->
 СИСТЕМА SHALL работать на GitHub Actions runners (ubuntu-latest, windows-latest, macos-latest).
 
 #### Scenario: Сборка на Ubuntu
