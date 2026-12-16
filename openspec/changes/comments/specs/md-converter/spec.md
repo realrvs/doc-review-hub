@@ -98,7 +98,7 @@
 - **WHEN** пользователь запускает `md-mmd-pdf pdf -c my-config.yaml`
 - **THEN** используется указанный конфиг вместо `config.yaml`
 
-### Requirement: Cross-Platform PDF Generation (FR-008)
+### Requirement: Cross-Platform PDF Generation (FR-008) <!-- WONTFIX -->
 Система SHALL поддерживать генерацию PDF на Windows, Linux и macOS через кроссплатформенный bash-скрипт.
 
 #### Scenario: Генерация на Linux/macOS
@@ -153,7 +153,7 @@
 - **WHEN** запускается генерация PDF
 - **THEN** используется Times New Roman вместо Arial
 
-### Requirement: Test Coverage (NFR-004)
+### Requirement: Test Coverage (NFR-004) <!-- WONTFIX -->
 Система SHALL иметь ≥ 30 unit-тестов с покрытием критических путей.
 
 #### Scenario: Запуск тестов

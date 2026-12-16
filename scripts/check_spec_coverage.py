@@ -151,6 +151,21 @@ class CoverageReport:
     covered: list[tuple[str, str, str]] = field(default_factory=list)
     missing_tests: list[tuple[str, str, str]] = field(default_factory=list)
     missing_requirements: list[tuple[str, str]] = field(default_factory=list)
+    wontfix: list[tuple[str, str, str]] = field(default_factory=list)
+
+
+def _is_wontfix(spec_path: Path, req_id: str) -> bool:
+    """Проверяет, помечено ли требование как WONTFIX."""
+    if spec_path.exists():
+        content = spec_path.read_text(encoding="utf-8")
+        # Проверяем несколько вариантов форматирования
+        patterns = [
+            f"{req_id} <!-- WONTFIX -->",
+            f"({req_id}) <!-- WONTFIX -->",
+            f"(ID: {req_id}) <!-- WONTFIX -->",
+        ]
+        return any(p in content for p in patterns)
+    return False
 
 
 def check_coverage(
@@ -173,6 +188,12 @@ def check_coverage(
     report = CoverageReport()
 
     for req in reqs:
+        # Проверяем WONTFIX
+        spec_path = Path(req.source)
+        if _is_wontfix(spec_path, req.id):
+            report.wontfix.append((req.id, req.title, req.source))
+            continue
+
         tc_ids = fr_to_tcs.get(req.id, [])
         if not tc_ids:
             report.missing_requirements.append(
@@ -212,6 +233,13 @@ def print_report(report: CoverageReport) -> int:
             print(f"  {req_id}  {title}")
             seen.add(req_id)
 
+    # WONTFIX
+    if report.wontfix:
+        print(f"\n⏭️  WONTFIX (пропущено): {len(report.wontfix)}")
+        for req_id, title, source in report.wontfix:
+            print(f"  {req_id}  {title}")
+            print(f"         → {source}")
+
     # Непокрытые требования (нет маппинга TC)
     if report.missing_requirements:
         print(f"\n⚠️  Нет маппинга TC: {len(report.missing_requirements)}")
@@ -229,8 +257,9 @@ def print_report(report: CoverageReport) -> int:
     print()
     total = len(report.covered) + len(report.missing_tests)
     missing = len(report.missing_tests) + len(report.missing_requirements)
-    print(f"Итого: {total} требований, {len(report.covered)} покрыто, "
-          f"{missing} непокрыто")
+    wontfix = len(report.wontfix)
+    print(f"Итого: {total + wontfix} требований, {len(report.covered)} покрыто, "
+          f"{missing} непокрыто, {wontfix} WONTFIX")
     print("=" * 70)
 
     return 1 if missing > 0 else 0

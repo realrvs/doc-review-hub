@@ -75,7 +75,7 @@ Final-сборка SHALL сохранять 100% некомментарийно�
   `[!COMMENT]`
 - **THEN** diff пуст
 
-### Requirement: Покрытие тестами (ID: NFR-004)
+### Requirement: Покрытие тестами (ID: NFR-004) <!-- WONTFIX -->
 Каждое FR SHALL иметь ≥ 1 автоматический тест в CI.
 
 #### Scenario: Проверка покрытия

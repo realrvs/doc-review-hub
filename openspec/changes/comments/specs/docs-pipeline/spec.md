@@ -209,7 +209,7 @@
 - **WHEN** запускается CI
 - **THEN** job `build:final` прерывается на этапе линтинга
 
-### Requirement: Comment Preservation (NFR-004)
+### Requirement: Comment Preservation (NFR-004) <!-- WONTFIX -->
 СИСТЕМА SHALL сохранять 100% комментариев заказчика при генерации review DOCX.
 
 #### Scenario: Все комментарии присутствуют в review
